@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShadowingEnglish – Luyện Nói Tiếng Anh Qua Video YouTube &amp; Chấm Phát Âm IPA</title>
+  <meta name="description" content="Học tiếng Anh giao tiếp theo phương pháp Shadowing qua video YouTube song ngữ, ghi âm phân tích từng âm IPA, sổ từ vựng cá nhân và ôn luyện 6 chế độ miễn phí." />
+  <meta name="keywords" content="shadowing english, luyện nói tiếng anh, học tiếng anh qua youtube, phát âm ipa, flashcard từ vựng" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="ShadowingEnglish – Luyện Nói Tiếng Anh Qua Video" />
+  <meta property="og:description" content="Luyện Shadowing qua video YouTube song ngữ, ghi âm phân tích từng âm IPA và ôn tập từ vựng không giới hạn." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header" role="banner">
+    <div class="header-left">
+      <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Mở menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#3b82f6"/>
+            <path d="M7 14v-2a2 2 0 0 1 2-2h1.5L15 6.5v15L10.5 18H9a2 2 0 0 1-2-2v-2z" fill="#fff"/>
+            <path d="M18.5 10.5a5 5 0 0 1 0 7" stroke="#ffc93c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 8a8.5 8.5 0 0 1 0 12" stroke="#ffc93c" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">Shadowing<strong>English</strong></span>
+      </a>
+    </div>
+
+    <div class="header-center hide-mobile">
+      <div class="header-quick-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="globalSearchInput" type="text" placeholder="Tìm video, từ vựng, hoặc dán link YouTube..." />
+        <kbd class="kbd-hint">/</kbd>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="streak-pill" title="Chuỗi ngày học liên tiếp">
+        <span>🔥</span>
+        <span id="headerStreakCount">7 ngày</span>
+      </div>
+
+      <button id="accentToggleBtn" class="pill-toggle" title="Đổi giọng đọc US / GB">
+        <span id="accentFlag">🇺🇸</span>
+        <span id="accentLabel">US</span>
+      </button>
+
+      <button id="langToggleBtn" class="pill-toggle" title="Ngôn ngữ giao diện">
+        <span id="langBadge">VI</span>
+      </button>
+
+      <button id="themeToggleBtn" class="icon-btn" aria-label="Bật/tắt chế độ tối" title="Bật/tắt chế độ tối">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <div id="authArea" class="auth-area">
+        <!-- Populated dynamically: either Login/Register or User Avatar pill -->
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Main Workspace Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar (.site-rail) -->
+    <aside id="siteRail" class="site-rail" aria-label="Menu điều hướng">
+      <div class="rail-top">
+        <button id="collapseRailBtn" class="rail-collapse-btn" title="Thu gọn menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
+          </svg>
+          <span class="rail-label" data-i18n="collapseMenu">Thu gọn menu</span>
+        </button>
+      </div>
+
+      <nav class="rail-nav">
+        <div class="rail-group">
+          <div class="rail-group-title">Practice</div>
+          <button class="rail-item" data-nav="home">
+            <span class="rail-ico">🏠</span>
+            <span class="rail-label" data-i18n="navHome">Trang chủ</span>
+          </button>
+          <button class="rail-item" data-nav="practice">
+            <span class="rail-ico">🎬</span>
+            <span class="rail-label" data-i18n="navAllVideos">Tất cả video</span>
+          </button>
+          <button class="rail-item" data-nav="practice-level">
+            <span class="rail-ico">📊</span>
+            <span class="rail-label" data-i18n="navByLevel">Theo cấp độ</span>
+          </button>
+          <button class="rail-item" data-nav="practice-topic">
+            <span class="rail-ico">🏷️</span>
+            <span class="rail-label" data-i18n="navByTopic">Theo chủ đề</span>
+          </button>
+          <button class="rail-item" data-nav="leaderboard">
+            <span class="rail-ico">🏆</span>
+            <span class="rail-label" data-i18n="navLeaderboard">Bảng xếp hạng</span>
+          </button>
+        </div>
+
+        <div class="rail-group">
+          <div class="rail-group-title">Training</div>
+          <button class="rail-item active" data-nav="vocabulary">
+            <span class="rail-ico">📖</span>
+            <span class="rail-label" data-i18n="navVocabulary">Từ vựng</span>
+            <span class="rail-badge" id="vocabCountBadge">18</span>
+          </button>
+          <button class="rail-item" data-nav="review">
+            <span class="rail-ico">🎯</span>
+            <span class="rail-label">Ôn luyện</span>
+          </button>
+          <button class="rail-item" data-nav="flashcards">
+            <span class="rail-ico">🗂️</span>
+            <span class="rail-label" data-i18n="navFlashcards">Flashcard</span>
+          </button>
+          <button class="rail-item" data-nav="sentences">
+            <span class="rail-ico">🔖</span>
+            <span class="rail-label" data-i18n="navSentences">Kho câu</span>
+            <span class="rail-badge" id="sentenceCountBadge">6</span>
+          </button>
+          <button class="rail-item" data-nav="ipa">
+            <span class="rail-ico">🗣️</span>
+            <span class="rail-label" data-i18n="navIPA">Phát âm IPA</span>
+          </button>
+          <button class="rail-item" data-nav="lesson">
+            <span class="rail-ico">🎙️</span>
+            <span class="rail-label" data-i18n="navStudio">Shadowing Studio</span>
+          </button>
+        </div>
+
+        <div class="rail-group">
+          <div class="rail-group-title" data-i18n="navAccentGroup">Giọng…</div>
+          <button class="rail-item rail-accent-btn active" data-accent="en-US">
+            <span class="rail-ico"><span class="flag-badge"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zm0 4.6h24v2.3H0zm0 4.6h24v2.3H0zm0 4.5h24V16H0z" fill="#dc2626"/><rect width="11" height="9.2" fill="#1d4ed8"/><circle cx="3" cy="2.5" r=".8" fill="#fff"/><circle cx="6" cy="2.5" r=".8" fill="#fff"/><circle cx="8.5" cy="2.5" r=".8" fill="#fff"/><circle cx="4.5" cy="4.8" r=".8" fill="#fff"/><circle cx="7.5" cy="4.8" r=".8" fill="#fff"/><circle cx="3" cy="7" r=".8" fill="#fff"/><circle cx="6" cy="7" r=".8" fill="#fff"/><circle cx="8.5" cy="7" r=".8" fill="#fff"/></svg></span></span>
+            <span class="rail-label">US Anh-Mỹ</span>
+          </button>
+          <button class="rail-item rail-accent-btn" data-accent="en-GB">
+            <span class="rail-ico"><span class="flag-badge"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#1e3a8a"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#dc2626" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="4.5"/><path d="M12 0v16M0 8h24" stroke="#dc2626" stroke-width="2.5"/></svg></span></span>
+            <span class="rail-label">GB Anh-Anh</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Dynamic View Area -->
+    <div id="scrollPane" class="main-scroll-pane">
+      <main id="mainContent" class="main-content" role="main">
+        <!-- Views rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Vocabulary Modal -->
+  <div id="vocabModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vocabModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="vocabModalTitle">Thêm từ vựng mới</h2>
+        <button class="icon-btn close-modal" data-close="vocabModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="vocabForm" class="modal-form">
+        <input type="hidden" id="vocabIdInput" />
+        <div class="form-row two-col">
+          <label class="form-field">
+            <span>Từ / Cụm từ (English) *</span>
+            <input type="text" id="vocabWordInput" required placeholder="ví dụ: resilient" />
+          </label>
+          <label class="form-field">
+            <span>Phiên âm IPA</span>
+            <input type="text" id="vocabIpaInput" placeholder="/rɪˈzɪl.i.ənt/" />
+          </label>
+        </div>
+
+        <div class="form-row three-col">
+          <label class="form-field">
+            <span>Loại từ</span>
+            <select id="vocabPosInput">
+              <option value="noun">noun (Danh từ)</option>
+              <option value="verb">verb (Động từ)</option>
+              <option value="adj">adj (Tính từ)</option>
+              <option value="adv">adv (Trạng từ)</option>
+              <option value="phrase">phrase (Cụm từ)</option>
+              <option value="idiom">idiom (Thành ngữ)</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Trình độ CEFR</span>
+            <select id="vocabLevelInput">
+              <option value="A1">A1 - Sơ cấp</option>
+              <option value="A2">A2 - Cơ bản</option>
+              <option value="B1" selected>B1 - Trung cấp</option>
+              <option value="B2">B2 - Trung cao cấp</option>
+              <option value="C1">C1 - Cao cấp</option>
+              <option value="C2">C2 - Thành thạo</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Chủ đề</span>
+            <select id="vocabTopicInput">
+              <option value="Daily Conversation">Daily Conversation</option>
+              <option value="IELTS Prep">IELTS Prep</option>
+              <option value="Business English">Business English</option>
+              <option value="TOEIC">TOEIC</option>
+              <option value="Travel">Travel</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Nghĩa tiếng Việt *</span>
+          <input type="text" id="vocabMeaningInput" required placeholder="ví dụ: kiên cường, mau hồi phục" />
+        </label>
+
+        <label class="form-field">
+          <span>Câu ví dụ (English)</span>
+          <input type="text" id="vocabExampleInput" placeholder="She is remarkably resilient in tough times." />
+        </label>
+
+        <label class="form-field">
+          <span>Dịch câu ví dụ (Tiếng Việt)</span>
+          <input type="text" id="vocabExampleViInput" placeholder="Cô ấy cực kỳ kiên cường trong những thời điểm khó khăn." />
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost close-modal" data-close="vocabModal">Hủy</button>
+          <button type="submit" class="mo-btn">Lưu từ vựng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- YouTube + Transcript (.SRT) Lesson Creator Modal -->
+  <div id="ytCreatorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="ytModalTitle">🎬 Tạo bài học Shadowing từ YouTube</h2>
+          <p class="page-subtitle" style="margin-top:2px; font-size:0.86rem">Dán link YouTube + dán phụ đề (tự động lọc timestamp `0:12`, file `.srt` hoặc đoạn văn).</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="ytCreatorModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="ytCreatorForm" class="modal-form">
+        <div id="ytPreviewBox" class="yt-preview-box hidden">
+          <img id="ytPreviewImg" src="" alt="Preview" />
+          <div style="flex:1">
+            <div style="font-weight:800; font-size:0.9rem; color:var(--success)">✅ Đã nhận diện Video YouTube</div>
+            <div id="ytPreviewId" style="font-size:0.8rem; color:var(--text-muted)"></div>
+          </div>
+        </div>
+
+        <label class="form-field">
+          <span>Link Video YouTube *</span>
+          <div style="display:flex; gap:8px; align-items:center">
+            <input type="text" id="ytUrlField" required placeholder="https://www.youtube.com/watch?v=..." style="flex:1" />
+            <button type="button" id="ytAutoFetchBtn" class="mo-btn btn-sm" style="white-space:nowrap">⚡ Tự động lấy phụ đề</button>
+          </div>
+          <div id="ytAutoFetchStatus" class="hidden" style="font-size:0.82rem; margin-top:4px; font-weight:700"></div>
+        </label>
+
+        <div class="form-row two-col">
+          <label class="form-field">
+            <span>Tên bài học</span>
+            <input type="text" id="ytTitleField" placeholder="ví dụ: TED-Ed - Luyện nghe hàng ngày" />
+          </label>
+          <div class="form-row three-col" style="gap:8px">
+            <label class="form-field">
+              <span>Cấp độ</span>
+              <select id="ytLevelField">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1" selected>B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Chủ đề</span>
+              <select id="ytTopicField">
+                <option value="Daily Conversation">Daily</option>
+                <option value="IELTS Prep">IELTS</option>
+                <option value="Business English">Business</option>
+                <option value="TOEIC">TOEIC</option>
+                <option value="Travel">Travel</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Giọng</span>
+              <select id="ytAccentField">
+                <option value="en-US">US</option>
+                <option value="en-GB">GB</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px">
+            <span>Phụ đề tiếng Anh (Transcript / .SRT / .TXT)</span>
+            <div style="display:flex; align-items:center; gap:8px">
+              <span id="ytParsedCount" class="cefr-pill level-A2">0 câu</span>
+              <label class="btn-outline" style="padding:4px 10px; font-size:0.78rem; cursor:pointer">
+                📂 Tải file .SRT / .TXT
+                <input type="file" id="ytSrtFileInput" accept=".srt,.vtt,.txt" style="display:none" />
+              </label>
+            </div>
+          </div>
+          <textarea id="ytEnTranscriptField" rows="5" class="modal-textarea" placeholder="Dán phụ đề từ YouTube (hỗ trợ cả timestamp như 0:05 hoặc định dạng .SRT)&#10;Ví dụ:&#10;0:00 Hello everyone, welcome back to my channel.&#10;0:05 Today we are going to practice natural English rhythm."></textarea>
+        </div>
+
+        <label class="form-field">
+          <span>Bản dịch tiếng Việt (Tùy chọn — mỗi dòng tương ứng 1 câu)</span>
+          <textarea id="ytViTranscriptField" rows="3" class="modal-textarea" placeholder="Xin chào mọi người, chào mừng quay lại kênh của tôi.&#10;Hôm nay chúng ta sẽ cùng luyện nhịp điệu tiếng Anh tự nhiên."></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost close-modal" data-close="ytCreatorModal">Hủy</button>
+          <button type="submit" class="mo-btn">▶ Tạo & Học bài này ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- IPA Unit Detail Modal -->
+  <div id="ipaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <span id="ipaModalBadge" class="cefr-pill level-A2">Unit 1</span>
+          <h2 id="ipaModalTitle" style="margin-top:4px">Nguyên âm dài & ngắn</h2>
+        </div>
+        <button class="icon-btn close-modal" data-close="ipaModal" aria-label="Đóng">✕</button>
+      </div>
+      <div id="ipaModalBody" class="ipa-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick Word Lookup Popup (used in Transcript) -->
+  <div id="wordPopover" class="word-popover hidden">
+    <div class="popover-head">
+      <strong id="popWord">word</strong>
+      <button id="popSpeakBtn" class="icon-btn-sm" title="Nghe phát âm">🔊</button>
+    </div>
+    <div id="popIpa" class="pop-ipa">/wɜːrd/</div>
+    <div id="popMeaning" class="pop-meaning">Nghĩa mẫu</div>
+    <button id="popSaveBtn" class="mo-btn btn-xs">+ Lưu vào Từ vựng của tôi</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
