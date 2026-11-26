@@ -1,5 +1,11 @@
 {
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{index.html,styles.css,data.js,app.js,robots.txt,server.py}"
+    }
+  },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" }
+    { "source": "/api/(.*)", "destination": "/api/index?route=$1" },
+    { "source": "/(.*)", "destination": "/api/index?route=$1" }
   ]
 }
